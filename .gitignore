@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+
+# Ingot local state: databases and real configs stay out of git
+*.db
+*.sqlite3
+ingot.yaml
+report.html
+report.md
+report.json
+
+# OS
+.DS_Store

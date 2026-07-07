@@ -1,0 +1,73 @@
+# Ingot configuration. Copy to ingot.yaml and edit.
+
+sources:
+  # Claude Code session transcripts. `include` is a strict allowlist of
+  # project-directory names (glob patterns) under `path`; directories that
+  # do not match are never opened. Keep this tight if the machine also
+  # holds work projects you must not scan.
+  - type: claude-code
+    path: ~/.claude/projects
+    include:
+      - "-Users-you-Development-myproject*"
+
+  # Langfuse generations export (JSON array or JSONL). Repo attribution
+  # uses metadata.cwd if your instrumentation sets it.
+  # - type: langfuse-export
+  #   path: ./exports/langfuse-generations.jsonl
+
+# Repos whose commits count as deliverables. Usage is attributed to the
+# repo whose path is the longest prefix of the event's working directory.
+# `name` is optional and controls how the repo is labeled in reports.
+repos:
+  - path: ~/Development/myproject
+    name: myproject
+  # - ~/Development/other-repo
+
+attribution:
+  # Time bucket used to join usage to commits: day or week.
+  window: day
+
+# USD per million tokens. July 2026 list prices from
+# https://platform.claude.com/docs/en/about-claude/models/overview
+# cache_write is the 5-minute-TTL write premium (1.25x input);
+# cache_read is 0.1x input. If you use 1h-TTL caching heavily, raise
+# cache_write to 2x input for those models.
+pricing:
+  claude-fable-5:
+    input: 10.00
+    output: 50.00
+    cache_write: 12.50
+    cache_read: 1.00
+  claude-opus-4-8:
+    input: 5.00
+    output: 25.00
+    cache_write: 6.25
+    cache_read: 0.50
+  claude-opus-4-7:
+    input: 5.00
+    output: 25.00
+    cache_write: 6.25
+    cache_read: 0.50
+  claude-opus-4-6:
+    input: 5.00
+    output: 25.00
+    cache_write: 6.25
+    cache_read: 0.50
+  # Sonnet 5 bills at introductory pricing ($2/$10 per MTok) through
+  # 2026-08-31; sticker price is $3/$15. These are the prices actually
+  # billed in July 2026.
+  claude-sonnet-5:
+    input: 2.00
+    output: 10.00
+    cache_write: 2.50
+    cache_read: 0.20
+  claude-sonnet-4-6:
+    input: 3.00
+    output: 15.00
+    cache_write: 3.75
+    cache_read: 0.30
+  claude-haiku-4-5:
+    input: 1.00
+    output: 5.00
+    cache_write: 1.25
+    cache_read: 0.10

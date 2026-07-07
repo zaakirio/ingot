@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingot report</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #0d0d0d; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #c3c2b7; background: #0d0d0d;
+    max-width: 760px; margin: 0 auto; padding: 48px 24px 64px;
+    line-height: 1.5; font-size: 14px;
+  }
+  header { margin-bottom: 36px; }
+  .wordmark {
+    font-size: 13px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: #c98500; font-weight: 700;
+  }
+  h1 { color: #ffffff; font-size: 26px; font-weight: 650; margin: 6px 0 4px; }
+  .sub { color: #898781; font-size: 13px; }
+  section { margin-top: 36px; }
+  h2 {
+    color: #ffffff; font-size: 15px; font-weight: 650; margin-bottom: 4px;
+  }
+  .note { color: #898781; font-size: 12.5px; margin-bottom: 14px; }
+  .tiles {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .tile {
+    background: #1a1a19; border: 1px solid rgba(255,255,255,0.10); border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .tile .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #898781; }
+  .tile .v { font-size: 22px; color: #ffffff; font-weight: 650; margin: 2px 0; }
+  .tile .d { font-size: 12px; color: #898781; }
+  .panel {
+    background: #1a1a19; border: 1px solid rgba(255,255,255,0.10); border-radius: 8px;
+    padding: 18px; overflow-x: auto;
+  }
+  svg { display: block; max-width: 100%; height: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th {
+    text-align: right; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: #898781; font-weight: 600; padding: 6px 10px; border-bottom: 1px solid #383835;
+  }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  td {
+    text-align: right; padding: 7px 10px; border-bottom: 1px solid #2c2c2a;
+    color: #c3c2b7; font-size: 13px;
+  }
+  td.name { color: #ffffff; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  .caveat { color: #898781; font-size: 12.5px; margin-top: 12px; }
+  footer { margin-top: 48px; color: #898781; font-size: 12px; border-top: 1px solid #2c2c2a; padding-top: 16px; }
+  a { color: #3987e5; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wordmark">Ingot</div>
+  <h1>What did the tokens buy?</h1>
+  <div class="sub">2026-06-07 to 2026-07-07 &middot; window: day &middot; generated 2026-07-07 22:59 UTC</div>
+</header>
+
+<section>
+  <div class="tiles"><div class='tile'><div class='k'>Total spend</div><div class='v'>$561.2785</div><div class='d'>3,790 api responses</div></div><div class='tile'><div class='k'>Total tokens</div><div class='v'>1,083,985,397</div><div class='d'>3,662,911 output</div></div><div class='tile'><div class='k'>Commits in period</div><div class='v'>51</div><div class='d'>across configured repos</div></div><div class='tile'><div class='k'>Cost per commit</div><div class='v'>$11.0055</div><div class='d'>all spend / all commits</div></div><div class='tile'><div class='k'>Cache hit rate</div><div class='v'>98.0%</div><div class='d'>$3,224.4751 saved by reads</div></div><div class='tile'><div class='k'>Unattributed spend</div><div class='v'>$336.7925</div><div class='d'>60.0% of spend, see caveat</div></div></div>
+</section>
+
+<section>
+  <h2>Spend over time</h2>
+  <p class="note">Daily spend in USD. Commit counts per day are printed under the axis.</p>
+  <div class="panel"><svg viewBox='0 0 660 206' width='660' height='206' role='img'><line x1='0' y1='97.0' x2='660' y2='97.0' stroke='#2c2c2a' stroke-width='1'/><line x1='0' y1='22.0' x2='660' y2='22.0' stroke='#2c2c2a' stroke-width='1'/><rect x='0.0' y='166.3' width='19.3' height='5.7' rx='2' fill='#3987e5'><title>2026-06-07: $3.3110, 0 commits</title></rect><rect x='21.3' y='164.8' width='19.3' height='7.2' rx='2' fill='#3987e5'><title>2026-06-08: $4.1792, 0 commits</title></rect><rect x='42.6' y='163.1' width='19.3' height='8.9' rx='2' fill='#3987e5'><title>2026-06-09: $5.1127, 0 commits</title></rect><rect x='63.9' y='60.9' width='19.3' height='111.1' rx='2' fill='#3987e5'><title>2026-06-10: $64.0962, 16 commits</title></rect><text x='74.5' y='198' text-anchor='middle' fill='#199e70' font-size='10' font-weight='600'>16</text><rect x='85.2' y='172.0' width='19.3' height='0.0' rx='2' fill='#3987e5'><title>2026-06-11: $0.0000, 0 commits</title></rect><rect x='106.5' y='169.1' width='19.3' height='2.9' rx='2' fill='#3987e5'><title>2026-06-12: $1.6592, 0 commits</title></rect><rect x='127.7' y='172.0' width='19.3' height='0.0' rx='2' fill='#3987e5'><title>2026-06-13: $0.0000, 0 commits</title></rect><rect x='149.0' y='167.9' width='19.3' height='4.1' rx='2' fill='#3987e5'><title>2026-06-14: $2.3749, 0 commits</title></rect><rect x='170.3' y='172.0' width='19.3' height='0.0' rx='2' fill='#3987e5'><title>2026-06-15: $0.0000, 0 commits</title></rect><rect x='191.6' y='172.0' width='19.3' height='0.0' rx='2' fill='#3987e5'><title>2026-06-16: $0.0000, 0 commits</title></rect><rect x='212.9' y='152.9' width='19.3' height='19.1' rx='2' fill='#3987e5'><title>2026-06-17: $11.0250, 0 commits</title></rect><rect x='234.2' y='172.0' width='19.3' height='0.0' rx='2' fill='#3987e5'><title>2026-06-18: $0.0000, 0 commits</title></rect><rect x='255.5' y='172.0' width='19.3' height='0.0' rx='2' fill='#3987e5'><title>2026-06-19: $0.0000, 0 commits</title></rect><rect x='276.8' y='172.0' width='19.3' height='0.0' rx='2' fill='#3987e5'><title>2026-06-20: $0.0000, 0 commits</title></rect><rect x='298.1' y='172.0' width='19.3' height='0.0' rx='2' fill='#3987e5'><title>2026-06-21: $0.0000, 0 commits</title></rect><rect x='319.4' y='157.7' width='19.3' height='14.3' rx='2' fill='#3987e5'><title>2026-06-22: $8.2392, 0 commits</title></rect><rect x='340.6' y='172.0' width='19.3' height='0.0' rx='2' fill='#3987e5'><title>2026-06-23: $0.0000, 0 commits</title></rect><rect x='361.9' y='154.7' width='19.3' height='17.3' rx='2' fill='#3987e5'><title>2026-06-24: $9.9747, 7 commits</title></rect><text x='372.6' y='198' text-anchor='middle' fill='#199e70' font-size='10' font-weight='600'>7</text><rect x='383.2' y='171.7' width='19.3' height='0.3' rx='2' fill='#3987e5'><title>2026-06-25: $0.1885, 0 commits</title></rect><rect x='404.5' y='115.4' width='19.3' height='56.6' rx='2' fill='#3987e5'><title>2026-06-26: $32.6771, 0 commits</title></rect><rect x='425.8' y='86.7' width='19.3' height='85.3' rx='2' fill='#3987e5'><title>2026-06-27: $49.1835, 0 commits</title></rect><rect x='447.1' y='77.2' width='19.3' height='94.8' rx='2' fill='#3987e5'><title>2026-06-28: $54.6922, 2 commits</title></rect><text x='457.7' y='198' text-anchor='middle' fill='#199e70' font-size='10' font-weight='600'>2</text><rect x='468.4' y='84.7' width='19.3' height='87.3' rx='2' fill='#3987e5'><title>2026-06-29: $50.3809, 19 commits</title></rect><text x='479.0' y='198' text-anchor='middle' fill='#199e70' font-size='10' font-weight='600'>19</text><rect x='489.7' y='172.0' width='19.3' height='0.0' rx='2' fill='#3987e5'><title>2026-06-30: $0.0000, 0 commits</title></rect><rect x='511.0' y='119.4' width='19.3' height='52.6' rx='2' fill='#3987e5'><title>2026-07-01: $30.3360, 0 commits</title></rect><rect x='532.3' y='86.2' width='19.3' height='85.8' rx='2' fill='#3987e5'><title>2026-07-02: $49.4946, 2 commits</title></rect><text x='542.9' y='198' text-anchor='middle' fill='#199e70' font-size='10' font-weight='600'>2</text><rect x='553.5' y='142.6' width='19.3' height='29.4' rx='2' fill='#3987e5'><title>2026-07-03: $16.9437, 0 commits</title></rect><rect x='574.8' y='72.7' width='19.3' height='99.3' rx='2' fill='#3987e5'><title>2026-07-04: $57.2815, 0 commits</title></rect><rect x='596.1' y='131.1' width='19.3' height='40.9' rx='2' fill='#3987e5'><title>2026-07-05: $23.5919, 0 commits</title></rect><rect x='617.4' y='172.0' width='19.3' height='0.0' rx='2' fill='#3987e5'><title>2026-07-06: $0.0000, 0 commits</title></rect><rect x='638.7' y='22.0' width='19.3' height='150.0' rx='2' fill='#3987e5'><title>2026-07-07: $86.5367, 5 commits</title></rect><text x='649.4' y='198' text-anchor='middle' fill='#199e70' font-size='10' font-weight='600'>5</text><text x='649.4' y='14' text-anchor='end' fill='#ffffff' font-size='11.5' font-weight='600'>2026-07-07 &middot; $86.5367</text><line x1='0' y1='172' x2='660' y2='172' stroke='#383835' stroke-width='1'/><text x='0' y='186' fill='#898781' font-size='10.5'>2026-06-07</text><text x='660' y='186' text-anchor='end' fill='#898781' font-size='10.5'>2026-07-07</text><text x='0' y='198' fill='#199e70' font-size='10' font-weight='600'>commits</text></svg></div>
+</section>
+
+<section>
+  <h2>Spend by model</h2>
+  <div class="panel"><svg viewBox='0 0 660 120' width='660' height='120' role='img'><text x='160' y='19.0' text-anchor='end' fill='#ffffff' font-size='12.5' font-weight='600'>claude-fable-5</text><rect x='170' y='7' width='380' height='16' rx='2' fill='#3987e5'/><text x='558' y='19.0' fill='#c3c2b7' font-size='12'>$198.2326</text><text x='160' y='49.0' text-anchor='end' fill='#ffffff' font-size='12.5' font-weight='600'>claude-sonnet-4-6</text><rect x='170' y='37' width='281' height='16' rx='2' fill='#3987e5'/><text x='459' y='49.0' fill='#c3c2b7' font-size='12'>$146.4594</text><text x='160' y='79.0' text-anchor='end' fill='#ffffff' font-size='12.5' font-weight='600'>claude-sonnet-5</text><rect x='170' y='67' width='252' height='16' rx='2' fill='#3987e5'/><text x='430' y='79.0' fill='#c3c2b7' font-size='12'>$131.4129</text><text x='160' y='109.0' text-anchor='end' fill='#ffffff' font-size='12.5' font-weight='600'>claude-opus-4-8</text><rect x='170' y='97' width='163' height='16' rx='2' fill='#3987e5'/><text x='341' y='109.0' fill='#c3c2b7' font-size='12'>$85.1737</text><line x1='170' y1='0' x2='170' y2='120' stroke='#383835' stroke-width='1'/></svg></div>
+</section>
+
+<section>
+  <h2>Prompt-token composition</h2>
+  <p class="note">Cache reads bill at roughly a tenth of the fresh-input price.
+  Net cache win: $3,200.9242 ($3,224.4751 saved by reads
+  minus $23.5510 write premium).</p>
+  <div class="panel"><svg viewBox='0 0 660 74' width='660' height='74' role='img'><rect x='1.0' y='8' width='644.6' height='22' rx='2' fill='#199e70'/><rect x='647.6' y='8' width='0.0' height='22' rx='2' fill='#3987e5'/><rect x='647.9' y='8' width='11.1' height='22' rx='2' fill='#c98500'/><rect x='0' y='48' width='9' height='9' rx='2' fill='#199e70'/><text x='14' y='57' fill='#c3c2b7' font-size='12'>cache read 1,058,462,021 (98.0%)</text><rect x='230' y='48' width='9' height='9' rx='2' fill='#3987e5'/><text x='244' y='57' fill='#c3c2b7' font-size='12'>fresh input 408,377 (0.04%)</text><rect x='460' y='48' width='9' height='9' rx='2' fill='#c98500'/><text x='474' y='57' fill='#c3c2b7' font-size='12'>cache write 21,452,088 (2.0%)</text></svg></div>
+</section>
+
+<section>
+  <h2>Cost per commit by repo</h2>
+  <p class="note">Attributed spend divided by commits authored in the same period.</p>
+  <div class="panel"><svg viewBox='0 0 660 150' width='660' height='150' role='img'><text x='160' y='19.0' text-anchor='end' fill='#ffffff' font-size='12.5' font-weight='600'>assay</text><rect x='170' y='7' width='380' height='16' rx='2' fill='#9085e9'/><text x='558' y='19.0' fill='#c3c2b7' font-size='12'>$13.5065</text><text x='160' y='49.0' text-anchor='end' fill='#ffffff' font-size='12.5' font-weight='600'>bellows</text><rect x='170' y='37' width='158' height='16' rx='2' fill='#9085e9'/><text x='336' y='49.0' fill='#c3c2b7' font-size='12'>$5.6233</text><text x='160' y='79.0' text-anchor='end' fill='#ffffff' font-size='12.5' font-weight='600'>crucible</text><rect x='170' y='67' width='139' height='16' rx='2' fill='#9085e9'/><text x='317' y='79.0' fill='#c3c2b7' font-size='12'>$4.9234</text><text x='160' y='109.0' text-anchor='end' fill='#ffffff' font-size='12.5' font-weight='600'>anvil</text><rect x='170' y='97' width='131' height='16' rx='2' fill='#9085e9'/><text x='309' y='109.0' fill='#c3c2b7' font-size='12'>$4.6652</text><text x='160' y='139.0' text-anchor='end' fill='#ffffff' font-size='12.5' font-weight='600'>sluice</text><rect x='170' y='127' width='53' height='16' rx='2' fill='#9085e9'/><text x='231' y='139.0' fill='#c3c2b7' font-size='12'>$1.8823</text><line x1='170' y1='0' x2='170' y2='150' stroke='#383835' stroke-width='1'/></svg></div>
+</section>
+
+<section>
+  <h2>Repos</h2>
+  <div class="panel"><table><tr><th>Repo</th><th>Spend</th><th>Tokens</th><th>Commits</th><th>+/-</th><th>Tests</th><th>Docs</th><th>Reverts</th><th>Cost/commit</th></tr><tr><td class='name'>crucible</td><td>$231.3977</td><td>342,577,798</td><td>47</td><td>+24,097 / -1,274</td><td>18</td><td>23</td><td>0</td><td>$4.9234</td></tr><tr><td class='name'>assay</td><td>$13.5065</td><td>6,417,052</td><td>1</td><td>+10,785 / -0</td><td>1</td><td>1</td><td>0</td><td>$13.5065</td></tr><tr><td class='name'>bellows</td><td>$5.6233</td><td>2,497,133</td><td>1</td><td>+3,162 / -0</td><td>1</td><td>1</td><td>0</td><td>$5.6233</td></tr><tr><td class='name'>anvil</td><td>$4.6652</td><td>3,520,086</td><td>1</td><td>+7,310 / -0</td><td>1</td><td>1</td><td>0</td><td>$4.6652</td></tr><tr><td class='name'>sluice</td><td>$1.8823</td><td>1,707,331</td><td>1</td><td>+3,779 / -0</td><td>1</td><td>1</td><td>0</td><td>$1.8823</td></tr></table></div>
+</section>
+
+<section>
+  <h2>Unattributed spend</h2>
+  <p class="note">Spend that cannot be tied to a commit is reported, not hidden.</p>
+  <div class="panel">
+  <table>
+    <tr><td class="name">No repo match (cwd outside configured repos)</td><td>$304.2035</td></tr>
+    <tr><td class="name">Attributed to a repo, but no commits in the window</td><td>$32.5890</td></tr>
+    <tr><td class="name">Total unattributed</td><td>$336.7925 (60.0% of spend)</td></tr>
+    <tr><td class="name">Zero-commit sessions</td><td>36 of 45 ($309.2405)</td></tr>
+  </table>
+  <p class="caveat">Caveat: research, review and debugging sessions legitimately produce no
+  commits. This number makes the spend conversation concrete; it does not mean the money
+  was wasted.</p>
+  
+  </div>
+</section>
+
+<footer>
+  Generated by <a href="https://github.com/zaakirio/ingot">ingot</a> v0.1.0.
+  Costs are computed from the configured per-MTok price table; verify against your invoice.
+</footer>
+</body>
+</html>

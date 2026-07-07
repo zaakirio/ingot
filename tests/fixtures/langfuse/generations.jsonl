@@ -1,0 +1,4 @@
+{"id":"gen-001","traceId":"trace-a","startTime":"2026-07-01T11:00:00.000Z","name":"chat","model":"claude-sonnet-4-6","input":[{"role":"user","content":"SENTINEL_LANGFUSE_PROMPT"}],"output":{"role":"assistant","content":"SENTINEL_LANGFUSE_COMPLETION"},"usage":{"promptTokens":2000,"completionTokens":400},"metadata":{"cwd":"/Users/alice/Development/demo"}}
+{"id":"gen-002","traceId":"trace-a","startTime":"2026-07-01T11:05:00.000Z","name":"chat","model":"claude-opus-4-8","usage":{"input":100,"output":50,"cacheReadInputTokens":900,"cacheCreationInputTokens":30},"metadata":{"cwd":"/Users/alice/Development/demo"}}
+{"id":"trace-a","timestamp":"2026-07-01T11:00:00.000Z","name":"chat-trace","userId":"user-1","metadata":{}}
+{"id":"gen-003","sessionId":"sess-b","timestamp":"2026-07-02T08:00:00.000Z","model":"claude-haiku-4-5","usage":{"input_tokens":10,"output_tokens":20},"metadata":null}
