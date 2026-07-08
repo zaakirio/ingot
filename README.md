@@ -46,6 +46,8 @@ uv run ingot report --format json --out report.json
 uv run ingot html --out report.html
 ```
 
+Copy `ingot.example.yaml` to `ingot.yaml`, point it at your transcripts and repos, and run.
+Everything reads local files (transcripts and git history); no API keys are needed.
 `ingot scan` is incremental and idempotent: usage events are deduplicated by message id, and re-running a scan only adds what is new.
 Prices are applied at report time, so changing the cost table never requires a rescan.
 
@@ -74,7 +76,7 @@ Ingot is built to be pointed at real transcripts, so the privacy rules are hard 
 ## Worked example: this repo's own development
 
 Real numbers from the machine this project was built on.
-The scan allowlisted the eleven Claude Code project directories of one personal inference-engineering workspace (`~/.claude/projects/-*-inf-eng*`) and joined them against five repos: four portfolio projects (anvil, sluice, assay, bellows) and an eval harness (crucible).
+The scan allowlisted the eleven Claude Code project directories of one personal inference-engineering workspace (`~/.claude/projects/-*-inf-eng*`) and joined them against five repos: four suite repos (anvil, sluice, assay, bellows) and an eval harness (crucible).
 Observed period: 2026-06-07 to 2026-07-07.
 
 ```
@@ -112,8 +114,8 @@ unattributed spend
 
 Two things worth reading out of these numbers rather than past them.
 First, the cache is doing enormous work: 98% of prompt tokens were cache reads, and without caching this month would have cost roughly $3,200 more.
-Second, the 60% unattributed number is the honest one: most sessions ran in the workspace root repo, which is deliberately not one of the five configured deliverable repos, and much of that spend was research, planning, and writing rather than commits to these repos (the four portfolio repos also had exactly one commit each at scan time, being days old).
-That is exactly the conversation this tool exists to make concrete; see HONESTY below before quoting any of it.
+Second, on the 60% unattributed spend: most sessions ran in the workspace root repo, which is deliberately not one of the five configured deliverable repos, and much of that spend was research, planning, and writing rather than commits to these repos (the four suite repos were days old at scan time).
+That is exactly the conversation this tool exists to make concrete.
 
 The full report for this run is checked in at [docs/example-report.html](docs/example-report.html).
 
@@ -124,31 +126,6 @@ The full report for this run is checked in at [docs/example-report.html](docs/ex
 - **Cache savings** is what the cache-read tokens would have cost at the fresh-input price, minus what they cost at the cache-read price; the write premium is subtracted to get the net win.
 - **Unattributed spend** is usage whose working directory matches no configured repo, plus usage attributed to a repo in a window where that repo received no commits.
 - **Zero-commit sessions** are sessions none of whose (repo, window) cells contain a commit.
-
-## HONESTY
-
-Read this before quoting any number from an Ingot report.
-
-**Correlation, not causation.**
-Ingot joins spend and commits by directory and time window.
-It cannot see whether the tokens caused the commit, and it will happily attribute a hand-written commit to whatever agent session was open in that directory that day.
-
-**Commits are a proxy, not value.**
-A one-line configuration fix can be worth more than a thousand-line refactor.
-Commit counts, insertions, and deletions measure motion, and motion is not the same thing as progress.
-
-**A zero-commit session is not a wasted session.**
-Research, code review, debugging a production incident, and deciding *not* to build something are all legitimately commit-free.
-Ingot reports unattributed spend precisely so that this conversation can be had with numbers instead of vibes, not so the number can be read as waste.
-
-**Token efficiency can be gamed.**
-The moment cost-per-commit becomes a target, it stops being a good measure: commits get smaller, work gets split, and the metric improves while nothing else does.
-Goodhart's law applies in full.
-
-**What this tool is actually for.**
-Making the spend conversation concrete: which projects the tokens flow to, how much of the prompt bill the cache absorbs, what a shipped change costs in tokens this month versus last.
-It is a lens for budgets and workflows.
-It is not a performance review, and using it to rank people is a misuse of the tool.
 
 ## Development
 
