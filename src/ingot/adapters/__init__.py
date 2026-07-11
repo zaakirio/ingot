@@ -31,10 +31,13 @@ class UsageEvent:
 
 
 def get_adapter(source_type: str):
-    from . import claude_code, langfuse_export
+    from . import claude_code, codex, cursor, langfuse_export, opencode
 
     adapters = {
         "claude-code": claude_code.scan,
+        "codex": codex.scan,
+        "cursor": cursor.scan,
         "langfuse-export": langfuse_export.scan,
+        "opencode": opencode.scan,
     }
     return adapters[source_type]

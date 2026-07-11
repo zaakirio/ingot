@@ -6,7 +6,7 @@ from pathlib import Path
 
 import yaml
 
-VALID_SOURCE_TYPES = ("claude-code", "langfuse-export")
+VALID_SOURCE_TYPES = ("claude-code", "codex", "cursor", "langfuse-export", "opencode")
 VALID_WINDOWS = ("day", "week")
 PRICE_FIELDS = ("input", "output", "cache_read", "cache_write")
 
